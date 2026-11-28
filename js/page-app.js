@@ -70,7 +70,7 @@ function renderDashboardActivity(transactions) {
   ledger.replaceChildren();
 
   if (!transactions.length) {
-    renderDashboardActivityMessage('No fictional transfers have been recorded yet.');
+    renderDashboardActivityMessage('No transactions yet.');
     return;
   }
 

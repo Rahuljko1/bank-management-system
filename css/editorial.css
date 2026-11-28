@@ -1,12 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap');
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 
 :root {
-  --ink: #173A32;
-  --paper: #F5F1E9;
-  --signal: #D95D3E;
-  --ink-muted: rgb(23 58 50 / 68%);
-  --ink-rule: rgb(23 58 50 / 22%);
-  --paper-muted: rgb(245 241 233 / 72%);
+  --ink: #123456;
+  --paper: #f4f7fb;
+  --signal: #0879c9;
+  --ink-muted: #4d6075;
+  --ink-rule: #d5e0ec;
+  --paper-muted: #d5e0ed;
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
@@ -14,8 +18,8 @@
   --space-5: 40px;
   --space-6: 48px;
   --space-7: 64px;
-  --font-display: Fraunces, Georgia, serif;
-  --font-body: 'DM Sans', Arial, sans-serif;
+  --font-display: var(--font-body);
+  --font-body: 'DM Sans', system-ui, sans-serif;
 }
 
 * {
@@ -62,16 +66,16 @@ body.auth-page .fictional-banner {
 
 body.marketing-page header.bank-header,
 body.app-page header.bank-header {
-  min-height: 0;
-  padding: 16px;
+  min-height: 72px;
+  padding: 12px max(16px, calc((100% - 1180px) / 2));
   border-bottom: 1px solid var(--ink-rule);
   color: var(--ink);
-  background: var(--paper);
+  background: #fff;
 }
 
 body.marketing-page header.bank-header .logo,
 body.app-page header.bank-header .logo {
-  gap: 0;
+  gap: 10px;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -85,7 +89,7 @@ body.marketing-page header.bank-header .brand-name,
 body.app-page header.bank-header .brand-name {
   color: var(--ink);
   font-size: 1rem;
-  letter-spacing: .095em;
+  letter-spacing: -.02em;
 }
 
 body.marketing-page header.bank-header .tagline,
@@ -141,8 +145,22 @@ body.app-page header.bank-header .menu-bar a[aria-current='page'] {
 body.marketing-page header.bank-header .log,
 body.app-page header.bank-header .log {
   order: 3;
-  gap: 0;
+  gap: 8px;
   margin-left: 0;
+}
+
+body.marketing-page header.bank-header .log .account-login,
+body.app-page header.bank-header .log .account-login {
+  padding: 10px 16px;
+  border-radius: 8px;
+  color: #fff;
+  background: #073b75;
+  text-decoration: none;
+}
+
+body.marketing-page header.bank-header .log .account-login:hover,
+body.app-page header.bank-header .log .account-login:hover {
+  background: #12508e;
 }
 
 body.marketing-page header.bank-header .log a,
@@ -376,6 +394,7 @@ body.app-page button:hover {
 }
 
 body.marketing-page .button.light,
+body.marketing-page .button.secondary,
 body.app-page .button.light,
 body.app-page .button.secondary {
   color: var(--ink);
@@ -638,13 +657,15 @@ body.app-page .status {
 
 body.app-page .filter-row {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  align-items: end;
   gap: 12px;
   margin: var(--space-4) 0 0;
 }
 
 body.app-page .filter-row label {
   display: grid;
+  min-width: 0;
   gap: 6px;
 }
 
@@ -677,69 +698,6 @@ body.marketing-page .emi-result {
   background: transparent;
 }
 
-body.marketing-page .footer,
-body.app-page .footer {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4) var(--space-3);
-  margin: 0;
-  padding: var(--space-5) 16px var(--space-4);
-  color: var(--paper);
-  text-align: left;
-  background: var(--ink);
-}
-
-body.marketing-page .footer > div:first-child,
-body.marketing-page .footer > div:last-child,
-body.app-page .footer > div:first-child,
-body.app-page .footer > div:last-child {
-  grid-column: 1 / -1;
-}
-
-body.marketing-page .footer h2,
-body.marketing-page .footer h3,
-body.app-page .footer h2,
-body.app-page .footer h3 {
-  margin: 0 0 10px;
-  color: var(--paper);
-  font-family: var(--font-body);
-}
-
-body.marketing-page .footer h2,
-body.app-page .footer h2 {
-  font-size: 1rem;
-  letter-spacing: .09em;
-}
-
-body.marketing-page .footer h3,
-body.app-page .footer h3 {
-  font-size: .8rem;
-  letter-spacing: .04em;
-}
-
-body.marketing-page .footer p,
-body.marketing-page .footer a,
-body.app-page .footer p,
-body.app-page .footer a {
-  color: var(--paper-muted);
-  font-size: .8rem;
-}
-
-body.marketing-page .footer a,
-body.app-page .footer a {
-  margin-bottom: 7px;
-}
-
-body.marketing-page .footer a:hover,
-body.app-page .footer a:hover {
-  padding-left: 0;
-  color: var(--paper);
-  text-decoration: underline;
-  text-decoration-color: var(--signal);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
 /* Homepage uses an asymmetric editorial feature rather than a card matrix. */
 .home-page {
   width: min(100%, 1400px);
@@ -769,7 +727,7 @@ body.app-page .footer a:hover {
   margin: var(--space-2) 0 0;
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: clamp(3.15rem, 13vw, 7.4rem);
+  font-size: clamp(2.75rem, 9vw, 7.4rem);
   font-weight: 600;
   letter-spacing: -.065em;
   line-height: .88;
@@ -791,16 +749,12 @@ body.app-page .footer a:hover {
 }
 
 .home-actions .button {
-  min-width: 154px;
-}
-
-.home-actions .button.secondary {
-  color: var(--ink);
-  background: transparent;
+  min-width: min(154px, 100%);
 }
 
 .home-proof {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   align-content: end;
   padding-top: var(--space-3);
@@ -811,7 +765,7 @@ body.app-page .footer a:hover {
   display: block;
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: clamp(2.3rem, 10vw, 4.6rem);
+  font-size: clamp(2.3rem, 5vw, 4.6rem);
   font-weight: 600;
   letter-spacing: -.06em;
   line-height: .9;
@@ -1103,6 +1057,120 @@ body.auth-page .hide {
   display: none;
 }
 
+body.online-banking .page {
+  width: min(100% - 32px, 960px);
+  min-height: 0;
+  margin: clamp(20px, 6vw, 76px) auto;
+  padding: 0;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: stretch;
+  justify-items: stretch;
+  border: 1px solid var(--ink-rule);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.online-banking .auth-overview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: clamp(20px, 4vw, 40px);
+  border-radius: 15px 0 0 15px;
+  color: #fff;
+  background: #073b75;
+}
+
+.online-banking .auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.online-banking .auth-brand:hover,
+.online-banking .auth-help:hover { text-decoration: underline; }
+
+.online-banking .auth-brand img { border-radius: 8px; }
+
+.online-banking .auth-overview-title {
+  margin: 16px 0 0;
+  font-size: clamp(1.25rem, 2.7vw, 2rem);
+  font-weight: 700;
+}
+
+.online-banking .auth-overview ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-left: 1.15em;
+  color: #e0ebf9;
+}
+
+.online-banking .auth-help {
+  margin-top: auto;
+  color: #fff;
+  text-underline-offset: 4px;
+}
+
+.online-banking .auth-content { min-width: 0; padding: clamp(20px, 5vw, 44px); }
+
+body.online-banking .box {
+  width: 100%;
+  padding: 0;
+  border: 0;
+}
+
+body.online-banking h1,
+body.online-banking #signup-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  letter-spacing: -.035em;
+  line-height: 1.14;
+}
+
+body.online-banking form input:not([type="checkbox"]) {
+  border-radius: 7px;
+  background: #fff;
+}
+
+body.online-banking .password-field input { padding-right: 5rem; }
+
+body.online-banking .password-toggle {
+  min-height: 34px;
+  border-radius: 6px;
+}
+
+body.online-banking button[type="submit"] { border-radius: 7px; }
+
+body.online-banking #auth-message {
+  width: 100%;
+  margin: 20px 0 0;
+  border-color: #edc4c4;
+  border-radius: 7px;
+  color: #9b2222;
+  background: #fff5f5;
+}
+
+.online-banking .auth-security {
+  margin: 24px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--ink-rule);
+  font-size: .85rem;
+}
+
+.online-banking .auth-security a { color: #07578f; }
+
+@media (max-width: 660px) {
+  body.online-banking .page { grid-template-columns: 1fr; }
+  .online-banking .auth-overview { border-radius: 15px 15px 0 0; }
+  .online-banking .auth-overview-title,
+  .online-banking .auth-overview ul,
+  .online-banking .auth-help { display: none; }
+}
+
 @media (min-width: 760px) {
   body.marketing-page header.bank-header,
   body.app-page header.bank-header,
@@ -1150,38 +1218,13 @@ body.auth-page .hide {
     grid-row: 1 / span 2;
   }
 
-  body.app-page .filter-row {
-    grid-template-columns: minmax(220px, 2fr) repeat(3, minmax(120px, 1fr)) auto;
-    align-items: end;
-  }
-
-  body.app-page .filter-row button {
-    align-self: end;
-  }
-
-  body.marketing-page .footer,
-  body.app-page .footer {
-    grid-template-columns: 2fr repeat(3, minmax(0, 1fr));
-    padding: var(--space-6) 32px var(--space-4);
-  }
-
-  body.marketing-page .footer > div:first-child,
-  body.app-page .footer > div:first-child {
-    grid-column: auto;
-  }
-
-  body.marketing-page .footer > div:last-child,
-  body.app-page .footer > div:last-child {
-    grid-column: 1 / -1;
-  }
-
   .home-page {
     padding-right: 32px;
     padding-left: 32px;
   }
 
   .home-hero {
-    grid-template-columns: minmax(0, 7fr) minmax(240px, 3fr);
+    grid-template-columns: minmax(0, 7fr) minmax(200px, 3fr);
     align-items: end;
     min-height: 600px;
     padding: 88px 0 64px;
@@ -1217,6 +1260,10 @@ body.auth-page .hide {
     padding-top: 8px;
     border-top: 1px solid var(--ink-rule);
     background: var(--paper);
+  }
+
+  body.marketing-page header.bank-header:not(.menu-ready) .menu {
+    display: block;
   }
 
   body.marketing-page header.bank-header .menu-bar,

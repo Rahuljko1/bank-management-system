@@ -97,6 +97,9 @@ router.post('/transfer-challenges', async (req, res, next) => {
     if (senderCents < transfer.cents) { await connection.rollback(); return res.status(409).json({ error: 'Insufficient fictional balance.' }); }
 
     const otp = createDemoOtp();
+    if (process.env.NODE_ENV === 'development') {
+      console.log(`[DEV OTP] ${otp}`);
+    }
     const salt = createOtpSalt();
     const otpHash = hashOtp(otp, salt);
     const expiresAt = new Date(Date.now() + config.otpTtlMinutes * 60 * 1000);

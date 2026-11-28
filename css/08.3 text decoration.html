@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tex decoration</title>
+    <style>
+        h1{
+            text-decoration-line: overline;
+            text-decoration-color: red;
+        }
+        h2{
+            text-decoration-line: line-through;
+        }
+        h3{
+            text-decoration-line: underline;
+            text-decoration-style: dotted;
+            text-decoration-color: red;
+            text-decoration-thickness: 4px;
+        }
+        p{
+            /* text-decoration-line: overline underline; */
+            text-decoration: underline overline red double 4px; /* only line type required*/
+        }
+        link{
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Hello world</h1>
+    <h2>Hello world</h2>
+    <h3>Hello world</h3>
+    <p>Hello World</p>
+</body>
+</html>

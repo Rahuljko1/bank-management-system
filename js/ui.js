@@ -5,6 +5,10 @@ function fieldMessage(field) {
   if (field.validity.valueMissing) return 'This field is required.';
   if (field.type === 'email' && field.validity.typeMismatch) return 'Enter a valid email address.';
 
+  if (field.id === 'confirm-password') {
+    return field.value === field.form.elements.password.value ? '' : 'Passwords must match.';
+  }
+
   if (field.name === 'toAccountNumber' && !accountPattern.test(field.value.trim())) {
     return 'Enter the 12-digit account number.';
   }
@@ -13,7 +17,7 @@ function fieldMessage(field) {
     return 'Enter IFSC in the format ABCD0123456.';
   }
 
-  if (field.type === 'password' && field.autocomplete === 'new-password') {
+  if (field.autocomplete === 'new-password') {
     if (field.value.length < 8 || !/[a-z]/.test(field.value) || !/[A-Z]/.test(field.value) || !/\d/.test(field.value) || !/[^A-Za-z0-9]/.test(field.value)) {
       return 'Use at least 8 characters with uppercase, lowercase, a number, and a symbol.';
     }
@@ -25,6 +29,7 @@ function fieldMessage(field) {
 
   if (field.validity.rangeUnderflow) return `Enter a value of at least ${field.min}.`;
   if (field.validity.stepMismatch) return 'Use a valid amount with no more than two decimal places.';
+  if (field.id === 'new-username' && field.validity.patternMismatch) return 'Use 3–40 letters, numbers or underscores.';
   return '';
 }
 
@@ -95,6 +100,15 @@ document.querySelectorAll('form').forEach((form) => {
     });
     field.addEventListener('invalid', () => validateField(field), true);
   });
+
+  const confirmation = form.querySelector('#confirm-password');
+  if (confirmation) {
+    const recheckConfirmation = () => {
+      if (confirmation.value || confirmation.validity.customError) validateField(confirmation);
+    };
+    form.elements.password.addEventListener('input', recheckConfirmation);
+    form.elements.password.addEventListener('blur', recheckConfirmation);
+  }
 
   if (['login-form', 'signup-form', 'transaction-filters', 'transfer-form', 'transfer-confirm-form', 'transfer-otp-form', 'profile-form', 'change-password-form', 'reset-request-form', 'reset-form', 'emi-form', 'beneficiary-form', 'bill-form', 'bill-confirm-form', 'ticket-form', 'admin-login-form', 'admin-user-search', 'admin-ticket-filter'].includes(form.id)) return;
 

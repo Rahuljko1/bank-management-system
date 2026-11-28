@@ -1,12 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap');
+[hidden] { display: none !important; }
 
-/* Dashboard-only visual system: editorial hierarchy, deliberately quiet surfaces. */
+/* Account overview and banking activity. */
 body[data-page="dashboard"] {
-  --dashboard-ink: #173A32;
-  --dashboard-paper: #F5F1E9;
-  --dashboard-signal: #D95D3E;
-  --dashboard-rule: rgb(23 58 50 / 22%);
-  --dashboard-muted: rgb(23 58 50 / 69%);
+  --dashboard-ink: #123456;
+  --dashboard-paper: #f4f7fb;
+  --dashboard-signal: #0879c9;
+  --dashboard-rule: #d5e0ec;
+  --dashboard-muted: #4d6075;
   --dashboard-space-1: 8px;
   --dashboard-space-2: 16px;
   --dashboard-space-3: 24px;
@@ -15,7 +15,7 @@ body[data-page="dashboard"] {
   --dashboard-space-6: 48px;
   min-width: 320px;
   color: var(--dashboard-ink);
-  font-family: 'DM Sans', Arial, sans-serif;
+  font-family: system-ui, sans-serif;
   background: var(--dashboard-paper);
 }
 
@@ -42,15 +42,15 @@ body[data-page="dashboard"] .fictional-banner {
 }
 
 body[data-page="dashboard"] header.bank-header {
-  min-height: 0;
-  padding: 16px;
+  min-height: 72px;
+  padding: 12px max(16px, calc((100% - 1180px) / 2));
   border-bottom: 1px solid var(--dashboard-rule);
   color: var(--dashboard-ink);
-  background: var(--dashboard-paper);
+  background: #fff;
 }
 
 body[data-page="dashboard"] header.bank-header .logo {
-  gap: 0;
+  gap: 10px;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -63,7 +63,7 @@ body[data-page="dashboard"] header.bank-header .logo {
 body[data-page="dashboard"] header.bank-header .brand-name {
   color: var(--dashboard-ink);
   font-size: 1rem;
-  letter-spacing: .095em;
+  letter-spacing: -.02em;
 }
 
 body[data-page="dashboard"] header.bank-header .tagline {
@@ -165,6 +165,9 @@ body[data-page="dashboard"] .dashboard-frame {
 }
 
 body[data-page="dashboard"] .dashboard-masthead {
+  display: block;
+  min-height: 0;
+  padding: 0;
   color: var(--dashboard-ink);
 }
 
@@ -195,11 +198,11 @@ body[data-page="dashboard"] .dashboard-heading-row h1 {
   margin: 0;
   overflow-wrap: anywhere;
   color: var(--dashboard-ink);
-  font-family: Fraunces, Georgia, serif;
-  font-size: clamp(2.75rem, 12vw, 5.5rem);
-  font-weight: 600;
-  letter-spacing: -.055em;
-  line-height: .95;
+  font-family: inherit;
+  font-size: clamp(1.85rem, 5vw, 3.15rem);
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1.12;
 }
 
 body[data-page="dashboard"] .dashboard-intro {
@@ -233,14 +236,16 @@ body[data-page="dashboard"] .api-message {
 
 body[data-page="dashboard"] .balance-stage {
   display: grid;
-  margin-top: var(--dashboard-space-5);
-  border: 1px solid var(--dashboard-ink);
+  margin-top: var(--dashboard-space-4);
+  border: 1px solid var(--dashboard-rule);
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 body[data-page="dashboard"] .balance-lead {
   padding: var(--dashboard-space-3);
   color: var(--dashboard-paper);
-  background: var(--dashboard-ink);
+  background: #073b75;
 }
 
 body[data-page="dashboard"] .balance-lead .section-label {
@@ -253,18 +258,17 @@ body[data-page="dashboard"] .account-stat {
 }
 
 body[data-page="dashboard"] .balance-definition dt {
-  margin-top: var(--dashboard-space-4);
-  color: rgb(245 241 233 / 70%);
-  font-size: .82rem;
+  color: #d9e8fa;
+  font-size: .95rem;
 }
 
 body[data-page="dashboard"] .balance-definition dd {
   margin: 6px 0 0;
   overflow-wrap: anywhere;
-  font-size: clamp(2.45rem, 11vw, 5.5rem);
+  font-size: clamp(2.1rem, 7vw, 4rem);
   font-weight: 600;
   letter-spacing: -.065em;
-  line-height: .94;
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 
@@ -300,7 +304,7 @@ body[data-page="dashboard"] .account-index {
   gap: var(--dashboard-space-4);
   align-content: space-between;
   padding: var(--dashboard-space-3);
-  background: var(--dashboard-paper);
+  background: #fff;
 }
 
 body[data-page="dashboard"] .account-stat dt {
@@ -311,7 +315,7 @@ body[data-page="dashboard"] .account-stat dt {
 
 body[data-page="dashboard"] .account-stat dd {
   margin: 6px 0 0;
-  font-family: Fraunces, Georgia, serif;
+  font-family: inherit;
   font-size: 3rem;
   font-weight: 600;
   letter-spacing: -.05em;
@@ -341,26 +345,28 @@ body[data-page="dashboard"] .latest-amount {
 
 body[data-page="dashboard"] .dashboard-workspace {
   display: grid;
-  gap: var(--dashboard-space-6);
-  margin-top: var(--dashboard-space-6);
+  gap: var(--dashboard-space-3);
+  margin-top: var(--dashboard-space-3);
 }
 
 body[data-page="dashboard"] .quick-moves,
 body[data-page="dashboard"] .activity-panel {
   min-width: 0;
-  padding-top: var(--dashboard-space-2);
-  border-top: 1px solid var(--dashboard-ink);
+  padding: var(--dashboard-space-3);
+  border: 1px solid var(--dashboard-rule);
+  border-radius: 12px;
+  background: #fff;
 }
 
 body[data-page="dashboard"] .section-heading h2,
 body[data-page="dashboard"] .activity-heading h2 {
   margin: 5px 0 0;
   color: var(--dashboard-ink);
-  font-family: Fraunces, Georgia, serif;
-  font-size: 2rem;
-  font-weight: 600;
-  letter-spacing: -.045em;
-  line-height: 1;
+  font-family: inherit;
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.2;
 }
 
 body[data-page="dashboard"] .move-list,
@@ -380,7 +386,7 @@ body[data-page="dashboard"] .move-list li {
 
 body[data-page="dashboard"] .move-list a {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) 20px;
+  grid-template-columns: minmax(0, 1fr) 20px;
   gap: var(--dashboard-space-2);
   align-items: center;
   min-height: 76px;
@@ -514,35 +520,6 @@ body[data-page="dashboard"] [tabindex]:focus-visible {
   outline-offset: 3px;
 }
 
-body[data-page="dashboard"] .footer {
-  gap: 24px;
-  margin: 0;
-  padding: 40px 16px 32px;
-  color: var(--dashboard-paper);
-  text-align: left;
-  background: var(--dashboard-ink);
-}
-
-body[data-page="dashboard"] .footer h2,
-body[data-page="dashboard"] .footer h3 {
-  color: var(--dashboard-paper);
-  font-family: 'DM Sans', Arial, sans-serif;
-}
-
-body[data-page="dashboard"] .footer p,
-body[data-page="dashboard"] .footer a {
-  color: rgb(245 241 233 / 70%);
-}
-
-body[data-page="dashboard"] .footer a:hover {
-  padding-left: 0;
-  color: var(--dashboard-paper);
-  text-decoration: underline;
-  text-decoration-color: var(--dashboard-signal);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
 @media (min-width: 760px) {
   body[data-page="dashboard"] header.bank-header,
   body[data-page="dashboard"] .fictional-banner {
@@ -552,15 +529,6 @@ body[data-page="dashboard"] .footer a:hover {
 
   body[data-page="dashboard"] .dashboard-frame {
     padding: 64px 32px 88px;
-  }
-
-  body[data-page="dashboard"] .dashboard-heading-row {
-    grid-template-columns: minmax(0, 1fr) 220px;
-    align-items: end;
-  }
-
-  body[data-page="dashboard"] .data-note {
-    justify-self: end;
   }
 
   body[data-page="dashboard"] .balance-stage {
@@ -576,10 +544,6 @@ body[data-page="dashboard"] .footer a:hover {
     grid-template-columns: minmax(230px, 2fr) minmax(0, 5fr);
   }
 
-  body[data-page="dashboard"] .footer {
-    padding-right: 32px;
-    padding-left: 32px;
-  }
 }
 
 @media (max-width: 820px) {

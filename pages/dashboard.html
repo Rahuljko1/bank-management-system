@@ -13,18 +13,17 @@
 </head>
 
 <body data-page="dashboard">
-    <header aria-label="Site header"></header>
+    <header class="site-header" aria-label="Site header"><nav class="fallback-nav" aria-label="Main navigation"><a href="homepage.html">Home</a><a href="about.html">About</a><a href="payments.html">Payments</a><a href="contact.html">Contact</a><a href="login.html">Login</a></nav></header>
 
     <main class="dashboard-page">
         <div class="dashboard-frame">
             <header class="dashboard-masthead">
-                <p class="eyebrow">Account overview <span aria-hidden="true">/</span> Learning environment</p>
+                <p class="eyebrow">Online banking / Overview</p>
                 <div class="dashboard-heading-row">
                     <div>
-                        <h1 data-welcome>Welcome.</h1>
-                        <p class="dashboard-intro">A clear view of your fictional ₹ balance, accounts and recent movement.</p>
+                        <h1 data-welcome>Account overview</h1>
+                        <p class="dashboard-intro">View your balance, make payments and review recent transactions.</p>
                     </div>
-                    <p class="data-note">Figures refresh from the API when this page opens.</p>
                 </div>
             </header>
 
@@ -32,13 +31,11 @@
 
             <section class="balance-stage" aria-labelledby="combined-balance-title" data-dashboard-summary aria-busy="true">
                 <div class="balance-lead">
-                    <p class="section-label">Combined balance</p>
                     <dl class="balance-definition">
-                        <dt id="combined-balance-title">All connected fictional accounts</dt>
+                        <dt id="combined-balance-title">Total demo balance</dt>
                         <dd data-total-balance>Loading…</dd>
                     </dl>
-                    <p class="balance-context">Use this space to practise navigating account information. No real money is held here.</p>
-                    <a class="balance-link" href="accounts.html">Review accounts <span aria-hidden="true">→</span></a>
+                    <a class="balance-link" href="accounts.html">View accounts <span aria-hidden="true">→</span></a>
                 </div>
 
                 <aside class="account-index" aria-label="Account snapshot">
@@ -46,10 +43,9 @@
                         <dt>Accounts connected</dt>
                         <dd data-account-count>Loading…</dd>
                     </dl>
-                    <p class="account-stat-note">Fictional accounts are linked to your profile.</p>
 
                     <div class="latest-movement">
-                        <p class="section-label">Latest movement</p>
+                        <p class="section-label">Latest transaction</p>
                         <p data-last-transaction class="latest-amount">Loading…</p>
                         <p data-dashboard-loading class="loading-note" role="status" aria-live="polite" aria-atomic="true">Retrieving your account data…</p>
                     </div>
@@ -57,42 +53,43 @@
             </section>
 
             <div class="dashboard-workspace">
-                <section class="quick-moves" aria-labelledby="quick-moves-title">
+                <nav class="quick-moves" aria-labelledby="quick-moves-title">
                     <div class="section-heading">
-                        <p class="section-label">Next step</p>
-                        <h2 id="quick-moves-title">Quick moves</h2>
+                        <h2 id="quick-moves-title">Quick actions</h2>
                     </div>
 
-                    <ol class="move-list">
+                    <ul class="move-list">
                         <li>
                             <a href="transfer.html">
-                                <span class="move-number" aria-hidden="true">01</span>
-                                <span class="move-copy"><strong>Send a fictional transfer</strong><span>Choose an account, recipient and ₹ amount.</span></span>
+                                <span class="move-copy"><strong>Transfer money</strong><span>Choose an account, recipient and amount.</span></span>
                                 <span class="move-arrow" aria-hidden="true">→</span>
                             </a>
                         </li>
                         <li>
-                            <a href="payments.html">
-                                <span class="move-number" aria-hidden="true">02</span>
-                                <span class="move-copy"><strong>Explore payment categories</strong><span>See the sample payment options in this learning project.</span></span>
+                            <a href="bills.html">
+                                <span class="move-copy"><strong>Pay bills</strong><span>Practise a utility or mobile payment.</span></span>
                                 <span class="move-arrow" aria-hidden="true">→</span>
                             </a>
                         </li>
                         <li>
                             <a href="transactions.html">
-                                <span class="move-number" aria-hidden="true">03</span>
-                                <span class="move-copy"><strong>Review full activity</strong><span>Search and filter every recorded transaction.</span></span>
+                                <span class="move-copy"><strong>View or download transactions</strong><span>Search your history or export a CSV statement.</span></span>
                                 <span class="move-arrow" aria-hidden="true">→</span>
                             </a>
                         </li>
-                    </ol>
-                </section>
+                        <li>
+                            <a href="beneficiaries.html">
+                                <span class="move-copy"><strong>Manage beneficiaries</strong><span>Add or update saved recipients.</span></span>
+                                <span class="move-arrow" aria-hidden="true">→</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
 
                 <section class="activity-panel" aria-labelledby="latest-activity-title">
                     <div class="activity-heading">
                         <div>
-                            <p class="section-label">Cash movement</p>
-                            <h2 id="latest-activity-title">Latest activity</h2>
+                            <h2 id="latest-activity-title">Recent transactions</h2>
                         </div>
                         <a class="text-link" href="transactions.html">View all <span aria-hidden="true">→</span></a>
                     </div>
@@ -110,7 +107,7 @@
         </div>
     </main>
 
-    <footer aria-label="Site footer"></footer>
+    <footer class="footer" aria-label="Site footer"><div><p class="footer-brand">SMART BANK</p><a href="help.html">Help center</a></div><noscript><nav class="fallback-nav" aria-label="Support navigation"><a href="faq.html">FAQs</a><a href="security.html">Security</a></nav></noscript></footer>
     <script type="module" src="../js/hey.js?v=session-nav-1"></script>
 </body>
 

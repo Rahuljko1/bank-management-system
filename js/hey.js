@@ -1,3 +1,3 @@
-import './shared-layout.js?v=session-nav-1';
-import './ui.js?v=session-nav-1';
-import './page-app.js?v=session-nav-1';
+import './shared-layout.js?v=banking-ui-2';
+import './ui.js?v=banking-ui-2';
+import './page-app.js?v=banking-ui-2';

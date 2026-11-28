@@ -3,16 +3,17 @@ import { api, json, showMessage } from './api.js';
 const loginBox = document.querySelector('#login-box');
 const signupBox = document.querySelector('#signup-box');
 const message = document.querySelector('#auth-message');
-const setMode = (mode) => {
+const setMode = (mode, focus = false) => {
   const signup = mode === 'signup';
   loginBox.classList.toggle('hide', signup);
   signupBox.classList.toggle('hide', !signup);
   window.history.replaceState(null, '', signup ? '#signup' : '#login');
   showMessage(message, '');
+  if (focus) (signup ? signupBox : loginBox).querySelector('h1').focus();
 };
 
-document.querySelector('#show-signup')?.addEventListener('click', () => setMode('signup'));
-document.querySelector('#show-login')?.addEventListener('click', () => setMode('login'));
+document.querySelector('#show-signup')?.addEventListener('click', () => setMode('signup', true));
+document.querySelector('#show-login')?.addEventListener('click', () => setMode('login', true));
 
 async function submitForm(form, endpoint, data) {
   const button = form.querySelector('[type="submit"]');

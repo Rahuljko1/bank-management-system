@@ -9,11 +9,12 @@
     <title>Smart Bank | Profile</title>
     <link rel="stylesheet" href="../css/app.css">
     <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;display=swap">
     <link rel="stylesheet" href="../css/editorial.css">
 </head>
 
 <body class="app-page" data-page="profile">
-    <header aria-label="Site header"></header>
+    <header class="site-header" aria-label="Site header"><nav class="fallback-nav" aria-label="Main navigation"><a href="homepage.html">Home</a><a href="about.html">About</a><a href="payments.html">Payments</a><a href="contact.html">Contact</a><a href="login.html">Login</a></nav></header>
     <main class="page app-content">
         <h1 class="title">My profile</h1>
         <p class="subtitle">Update your personal information.</p>
@@ -26,7 +27,7 @@
             <form id="change-password-form"><label for="current-password">Current password</label><input id="current-password" name="currentPassword" type="password" autocomplete="current-password" required><label for="updated-password">New password</label><input id="updated-password" name="newPassword" type="password" autocomplete="new-password" minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}" required><button type="submit">Change password</button></form>
         </section>
     </main>
-    <footer aria-label="Site footer"></footer>
+    <footer class="footer" aria-label="Site footer"><div><p class="footer-brand">SMART BANK</p><a href="help.html">Help center</a></div><noscript><nav class="fallback-nav" aria-label="Support navigation"><a href="faq.html">FAQs</a><a href="security.html">Security</a></nav></noscript></footer>
     <script type="module" src="../js/hey.js?v=session-nav-1"></script>
 </body>
 

@@ -12,16 +12,24 @@
     <link rel="stylesheet" href="../css/editorial.css">
 </head>
 
-<body class="auth-page">
+<body class="auth-page online-banking">
     <main class="page">
+        <aside class="auth-overview" aria-label="Online banking features">
+            <a class="auth-brand" href="homepage.html"><img src="../images/favicon.svg" width="36" height="36" alt=""> Smart Bank</a>
+            <p class="auth-overview-title">Your online banking</p>
+            <ul>
+                <li>View your accounts and available balance</li>
+                <li>Manage beneficiaries and send demo transfers</li>
+                <li>Review and download transaction history</li>
+            </ul>
+            <a class="auth-help" href="help.html">Visit the help centre →</a>
+        </aside>
+        <div class="auth-content">
         <section class="box" id="login-box" aria-labelledby="login-title">
-            <a class="home" href="homepage.html">Home</a>
-            <div class="logo" aria-hidden="true">SB</div>
-            <p class="bank">SMART BANK</p>
-            <h1 id="login-title">Welcome back</h1>
-            <p class="text">Sign in to explore your account.</p>
+            <h1 id="login-title" tabindex="-1">Log in to Smart Bank</h1>
+            <p class="text">Use the email address you registered with.</p>
 
-            <form id="login-form">
+            <form id="login-form" method="post" action="../login">
                 <label for="username">Email address</label>
                 <input id="username" name="email" type="email" autocomplete="username" required>
 
@@ -29,25 +37,20 @@
                 <input id="password" name="password" type="password" autocomplete="current-password" required>
 
                 <div class="options">
-                    <label class="save"><input type="checkbox" name="remember"> Remember me</label>
                     <a href="forgot-password.html">Forgot password?</a>
                 </div>
 
                 <button type="submit">Login</button>
             </form>
 
-            <p class="new-user">Don't have an account? <button class="link-button" id="show-signup" type="button">Create
-                    one</button></p>
+            <p class="new-user">New to Smart Bank? <button class="link-button" id="show-signup" type="button">Open a demo account</button></p>
         </section>
 
         <section class="box hide" id="signup-box" aria-labelledby="signup-title">
-            <a class="home" href="homepage.html">← Home</a>
-            <div class="logo" aria-hidden="true">SB</div>
-            <p class="bank">SMART BANK</p>
-            <h2 id="signup-title">Create account</h2>
-            <p class="text">Fill in your details to create an account.</p>
+            <h1 id="signup-title" tabindex="-1">Open a demo account</h1>
+            <p class="text">Use test details and a password you don't use elsewhere.</p>
 
-            <form id="signup-form">
+            <form id="signup-form" method="post" action="../register">
                 <label for="new-username">Username</label>
                 <input id="new-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="40" pattern="[A-Za-z0-9_]{3,40}" required>
 
@@ -60,15 +63,20 @@
                 <label for="new-password">Password</label>
                 <input id="new-password" name="password" type="password" autocomplete="new-password" minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}" title="Use at least 8 characters with uppercase, lowercase, a number, and a symbol" required>
 
+                <label for="confirm-password">Confirm password</label>
+                <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required>
+
                 <button type="submit">Create account</button>
             </form>
 
             <p class="new-user">Already have an account? <button class="link-button" id="show-login" type="button">Sign
                     in</button></p>
         </section>
+        <p id="auth-message" class="api-message" role="status" aria-live="polite" hidden></p>
+        <p class="auth-security"><a href="security.html">Safe banking guidance</a></p>
+        </div>
     </main>
-    <p id="auth-message" class="api-message" role="status" aria-live="polite" hidden></p>
-    <script type="module" src="../js/login.js"></script>
+    <script type="module" src="../js/login.js?v=banking-ui-2"></script>
     <script type="module" src="../js/hey.js"></script>
 </body>
 
