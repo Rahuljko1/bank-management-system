@@ -4,32 +4,10 @@ import { showAdminNav } from './features.js';
 import { initUiStyleSwitch } from './ui-style-switch.js';
 
 const protectedPage = ['dashboard', 'accounts', 'transactions', 'transfer', 'profile', 'beneficiaries', 'bills', 'support', 'admin'].includes(document.body.dataset.page);
-const homeHref = protectedPage ? 'dashboard.html' : 'homepage.html';
-const homeLabel = protectedPage ? 'Smart Bank dashboard' : 'Smart Bank home';
-const navigationLinks = protectedPage
-  ? `<li><a href="dashboard.html">Overview</a></li><li><a href="accounts.html">Accounts &amp; balance</a></li>
-      <li><a href="transactions.html">Transactions</a></li><li><a href="transfer.html">Transfer</a></li>
-      <li><a href="bills.html">Bills</a></li><li><a href="beneficiaries.html">Beneficiaries</a></li>
-      <li><a href="support.html">Support</a></li><li><a href="profile.html">Profile</a></li>`
-  : `<li><a href="homepage.html">Home</a></li><li><a href="about.html">About us</a></li>
-      <li><a href="homepage.html#quick-access">Personal banking</a></li><li><a href="homepage.html#services">Services</a></li>
-      <li><a href="contact.html">Contact us</a></li>`;
 const main = document.querySelector('main');
 if (main && !main.id) main.id = 'main-content';
 
 const header = document.querySelector('header');
-if (header && !header.classList.contains('bank-header')) {
-  header.className = 'bank-header';
-  header.innerHTML = `
-    <a class="logo" href="${homeHref}" aria-label="${homeLabel}">
-      <img src="../images/favicon.svg" alt="" width="40" height="40">
-      <span class="brand-name">Smart Bank</span>
-    </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
-    <nav class="menu" id="primary-navigation" aria-label="${protectedPage ? 'Banking navigation' : 'Main navigation'}"><ul class="menu-bar">${navigationLinks}</ul></nav>
-    <div class="log"><a class="account-login" href="login.html">Login</a><button type="button" data-logout hidden>Logout</button></div>`;
-}
-
 if (!['admin', 'admin-login'].includes(document.body.dataset.page)) {
   initUiStyleSwitch();
 }
@@ -40,24 +18,22 @@ const primaryNavigation = document.querySelector('#primary-navigation');
 if (menuToggle && primaryNavigation) {
   menuToggle.hidden = false;
   header.classList.add('menu-ready');
+  function setMenuOpen(open) {
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    primaryNavigation.classList.toggle('is-open', open);
+  }
   menuToggle.addEventListener('click', () => {
-    const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-    menuToggle.setAttribute('aria-expanded', String(!isOpen));
-    menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
-    primaryNavigation.classList.toggle('is-open', !isOpen);
+    setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
   });
   primaryNavigation.addEventListener('click', (event) => {
-    if (event.target.closest('a')) {
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.setAttribute('aria-label', 'Open navigation menu');
-      primaryNavigation.classList.remove('is-open');
-    }
+    if (event.target.closest('a')) setMenuOpen(false);
   });
+  const mobileLayout = window.matchMedia('(max-width: 820px)');
+  mobileLayout.addEventListener('change', () => setMenuOpen(false));
   window.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && primaryNavigation.classList.contains('is-open')) {
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.setAttribute('aria-label', 'Open navigation menu');
-      primaryNavigation.classList.remove('is-open');
+      setMenuOpen(false);
       menuToggle.focus();
     }
   });
@@ -69,36 +45,6 @@ document.querySelectorAll('#primary-navigation a').forEach((link) => {
     link.setAttribute('aria-current', 'page');
   }
 });
-
-const footer = document.querySelector('footer');
-if (footer && !footer.querySelector('.footer-links')) {
-  footer.className = 'footer';
-  footer.innerHTML = `
-    <nav class="footer-links" aria-label="Footer navigation">
-        <a href="about.html">About us</a>
-        <a href="security.html">Security</a>
-        <a href="updates.html">Service updates</a>
-        <a href="faq.html">FAQs</a>
-        <a href="help.html">Help centre</a>
-        <a href="contact.html">Contact us</a>
-    </nav>
-    <details class="footer-more">
-        <summary>More links</summary>
-        <nav class="footer-links" aria-label="More footer links">
-            <a href="login.html">Login</a>
-            <a href="signup.html">Open a demo account</a>
-            <a href="accounts.html">Accounts</a>
-            <a href="loans.html">Loans</a>
-            <a href="cards.html">Cards</a>
-            <a href="investments.html">Investments</a>
-            <a href="careers.html">Careers</a>
-        </nav>
-    </details>
-    <a class="footer-brand" href="homepage.html" aria-label="Smart Bank home">
-        <img src="../images/favicon.svg" width="26" height="26" alt="">
-        <span>© 2026 Smart Bank</span>
-    </a>`;
-}
 
 document.querySelectorAll('[data-logout]').forEach((button) => {
   button.addEventListener('click', async () => {

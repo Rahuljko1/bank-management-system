@@ -225,3 +225,24 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms; animation-duration: .01ms; }
 }
+
+.fallback-menu-link,
+.fallback-menu-close { display: none; }
+
+@media (max-width: 820px) {
+  header.bank-header:not(.menu-ready) .menu:target { display: block; }
+
+  header:not(.menu-ready) .fallback-menu-link,
+  header:not(.menu-ready) .fallback-menu-close {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px;
+    color: var(--ink);
+    font-size: .9rem;
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+
+  .fallback-menu-link { order: 2; }
+}

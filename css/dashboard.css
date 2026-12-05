@@ -98,8 +98,10 @@ body[data-page="dashboard"] header.bank-header .menu-bar a[aria-current="page"] 
 }
 
 body[data-page="dashboard"] header.bank-header .log {
+  display: flex;
+  align-items: center;
   order: 3;
-  gap: 0;
+  gap: 12px;
   margin-left: 0;
 }
 
