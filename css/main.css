@@ -30,17 +30,6 @@ header.site-header { min-height: 80px; }
   background: var(--bank-navy);
 }
 .skip-link:focus { transform: translateY(0); }
-.fictional-banner {
-  position: relative;
-  z-index: 2;
-  padding: .7rem 1rem;
-  color: #332300;
-  background: #ffdf8a;
-  font-size: .9rem;
-  font-weight: 700;
-  text-align: center;
-}
-
 .auth-actions {
   display: flex;
   gap: 8px;

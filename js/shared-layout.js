@@ -15,17 +15,7 @@ const navigationLinks = protectedPage
       <li><a href="homepage.html#quick-access">Personal banking</a></li><li><a href="homepage.html#services">Services</a></li>
       <li><a href="contact.html">Contact us</a></li>`;
 const main = document.querySelector('main');
-if (main) {
-  if (!main.id) main.id = 'main-content';
-  const firstContent = document.querySelector('header') || main;
-  const existingBanner = document.querySelector('.fictional-banner');
-  if (!existingBanner) {
-    const fictionalBanner = document.createElement('div');
-    fictionalBanner.className = 'fictional-banner';
-    fictionalBanner.textContent = 'Smart Bank demo · All accounts and transactions are fictional.';
-    firstContent.before(fictionalBanner);
-  }
-}
+if (main && !main.id) main.id = 'main-content';
 
 const header = document.querySelector('header');
 if (header && !header.classList.contains('bank-header')) {

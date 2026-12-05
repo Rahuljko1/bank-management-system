@@ -29,18 +29,6 @@ body[data-page="dashboard"] .skip-link {
   background: var(--dashboard-ink);
 }
 
-body[data-page="dashboard"] .fictional-banner {
-  z-index: 3;
-  padding: 8px 16px;
-  border-bottom: 1px solid var(--dashboard-rule);
-  color: var(--dashboard-ink);
-  font-size: .75rem;
-  font-weight: 600;
-  letter-spacing: .02em;
-  text-align: left;
-  background: var(--dashboard-paper);
-}
-
 body[data-page="dashboard"] header.bank-header {
   min-height: 72px;
   padding: 12px max(16px, calc((100% - 1180px) / 2));
@@ -522,8 +510,7 @@ body[data-page="dashboard"] [tabindex]:focus-visible {
 
 /* Responsive layout */
 @media (min-width: 760px) {
-  body[data-page="dashboard"] header.bank-header,
-  body[data-page="dashboard"] .fictional-banner {
+  body[data-page="dashboard"] header.bank-header {
     padding-right: 32px;
     padding-left: 32px;
   }

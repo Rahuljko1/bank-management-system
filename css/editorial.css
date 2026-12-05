@@ -50,20 +50,6 @@ body.auth-page .skip-link {
   background: var(--ink);
 }
 
-body.marketing-page .fictional-banner,
-body.app-page .fictional-banner,
-body.auth-page .fictional-banner {
-  z-index: 3;
-  padding: 8px 16px;
-  border-bottom: 1px solid var(--ink-rule);
-  color: var(--ink);
-  font-size: .75rem;
-  font-weight: 600;
-  letter-spacing: .02em;
-  text-align: left;
-  background: var(--paper);
-}
-
 body.marketing-page header.bank-header,
 body.app-page header.bank-header {
   min-height: 72px;
@@ -871,18 +857,6 @@ body.marketing-page .emi-result {
 }
 
 /* The two authentication screens intentionally use a separate, quiet composition. */
-body.auth-page .fictional-banner {
-  position: relative;
-  z-index: 2;
-  padding: 8px 16px;
-  border-bottom: 1px solid var(--ink-rule);
-  color: var(--ink);
-  font-size: .75rem;
-  font-weight: 600;
-  text-align: left;
-  background: var(--paper);
-}
-
 body.auth-page .page {
   display: grid;
   min-height: calc(100vh - 42px);
@@ -1174,9 +1148,7 @@ body.online-banking #auth-message {
 
 @media (min-width: 760px) {
   body.marketing-page header.bank-header,
-  body.app-page header.bank-header,
-  body.marketing-page .fictional-banner,
-  body.app-page .fictional-banner {
+  body.app-page header.bank-header {
     padding-right: 32px;
     padding-left: 32px;
   }
