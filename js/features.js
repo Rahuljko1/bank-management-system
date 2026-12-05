@@ -41,6 +41,7 @@ export async function renderDashboardReports() {
   } catch { target.textContent = 'Reports are unavailable while the API is offline.'; }
 }
 
+// Customer banking forms
 async function initBeneficiaries() {
   const form = document.querySelector('#beneficiary-form'); const body = document.querySelector('[data-beneficiary-rows]');
   const message = document.querySelector('[data-api-message]'); let editingId = null;
@@ -74,6 +75,7 @@ async function initSupport() {
   await load();
 }
 
+// Admin sign-in and account management
 async function initAdminLogin() {
   const form = document.querySelector('#admin-login-form'); const message = document.querySelector('[data-api-message]');
   form.addEventListener('submit', async (event) => { event.preventDefault(); if (!form.reportValidity()) return; try { await api('/login', json(Object.fromEntries(new FormData(form)))); const { user } = await api('/me'); if (user.role !== 'admin') { await api('/logout', { method: 'POST' }); throw new Error('This account does not have admin access.'); } location.assign('admin.html'); } catch (e) { showMessage(message, e.message); } });

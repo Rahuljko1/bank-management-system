@@ -1,0 +1,195 @@
+/* Page styles own the layout in both modes. Keep this theme limited to paint. */
+.genz-ui body {
+  --ink: #f2f6ff;
+  --paper: #090e1c;
+  --signal: #55dfff;
+  --ink-muted: #b4c2da;
+  --ink-rule: #35435c;
+  --paper-muted: #cedaef;
+  --surface: #121b30;
+  --surface-raised: #1b2944;
+  --accent-fill: linear-gradient(120deg, #62e2ff, #ac9dff);
+  --accent-ink: #091326;
+  --feature-fill: radial-gradient(ellipse at 85% 8%, #214569, transparent 58%),
+    linear-gradient(130deg, #0d1b34, #25244c);
+  --dashboard-ink: var(--ink);
+  --dashboard-paper: var(--paper);
+  --dashboard-signal: var(--signal);
+  --dashboard-rule: var(--ink-rule);
+  --dashboard-muted: var(--ink-muted);
+  color-scheme: dark;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: linear-gradient(rgb(161 191 255 / 3%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(161 191 255 / 3%) 1px, transparent 1px),
+    radial-gradient(ellipse at top right, #1e1c37, transparent 70%);
+  background-size: 32px 32px, 32px 32px, 100% 100%;
+}
+
+.genz-ui body ::selection {
+  color: var(--accent-ink);
+  background: var(--signal);
+}
+
+
+.genz-ui body .footer {
+  color: var(--ink-muted);
+  background: #090d18;
+}
+
+.genz-ui body header.bank-header {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.genz-ui body header.bank-header .logo img,
+.genz-ui body .hero-art {
+  box-shadow: 0 0 20px rgb(85 223 255 / 16%);
+}
+
+.genz-ui body header.bank-header .menu-bar a[aria-current="page"] {
+  color: #d5f7ff;
+  background: var(--surface-raised);
+}
+
+.genz-ui body header.bank-header .log .account-login,
+.genz-ui body.home-redesign .bank-action-primary,
+.genz-ui body.auth-page button[type="submit"],
+.genz-ui body :is(.content-page, .app-content, .recovery-content, .error-page) :is(.button, button[type="submit"]) {
+  color: var(--accent-ink);
+  border-color: transparent;
+  background: var(--accent-fill);
+}
+
+.genz-ui body header.bank-header .log .account-login:hover,
+.genz-ui body.home-redesign .bank-action-primary:hover,
+.genz-ui body.auth-page button[type="submit"]:hover {
+  color: var(--accent-ink);
+  background: #9ceaff;
+}
+
+.genz-ui body .button:is(.secondary, .light),
+.genz-ui body.home-redesign .bank-action-outline {
+  border-color: var(--ink-rule);
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.genz-ui body :is(.content-page, .app-content, .recovery-content, .error-page) .button:is(.secondary, .light) {
+  color: var(--ink);
+  border-color: var(--ink-rule);
+  background: var(--surface);
+}
+
+.genz-ui body.home-redesign .banking-hero,
+.genz-ui body.online-banking .auth-overview,
+.genz-ui body.app-page .accounts-list .balance,
+.genz-ui body[data-page="dashboard"] .balance-lead {
+  color: var(--ink);
+  background: var(--feature-fill);
+}
+
+.genz-ui body.home-redesign .home-kicker,
+.genz-ui body.home-redesign .access-arrow,
+.genz-ui body .password-toggle,
+.genz-ui body[data-page="dashboard"] .balance-link {
+  color: var(--signal);
+}
+
+.genz-ui body.home-redesign .access-panel,
+.genz-ui body.online-banking .page,
+.genz-ui body[data-page="dashboard"] :is(.account-index, .quick-moves, .activity-panel) {
+  background: var(--surface);
+  box-shadow: 0 14px 40px rgb(0 0 0 / 22%);
+}
+
+.genz-ui body.home-redesign .access-panel li a,
+.genz-ui body .transfer-review,
+.genz-ui body .emi-result {
+  color: var(--ink);
+  background: var(--surface-raised);
+}
+
+.genz-ui body.home-redesign .access-panel li a:hover,
+.genz-ui body.home-redesign .bank-action-outline:hover {
+  color: var(--ink);
+  background: #263a56;
+}
+
+.genz-ui body.home-redesign .access-icon {
+  color: var(--signal);
+  background: #1c3750;
+}
+
+.genz-ui body.home-redesign .notice-board {
+  border-left-color: #ffce6b;
+  background: linear-gradient(120deg, #292635, var(--surface));
+}
+
+.genz-ui body.home-redesign :is(.access-heading, .service-directory, .notice-links) a,
+.genz-ui body.auth-page :is(.auth-security, .options, .new-user) a,
+.genz-ui body.auth-page .link-button,
+.genz-ui body :is(.content-page, .app-content, .recovery-content, .error-page) a:not(.button) {
+  color: #a8efff;
+}
+
+.genz-ui body.online-banking form input:not([type="checkbox"]),
+.genz-ui body :is(.content-page, .app-content, .recovery-content) :is(input, textarea, select) {
+  color: var(--ink);
+  border-color: #63748f;
+  background: #0b1222;
+}
+
+.genz-ui body input::placeholder,
+.genz-ui body textarea::placeholder,
+.genz-ui body .empty-state {
+  color: var(--ink-muted);
+}
+
+.genz-ui body form :is(input, textarea, select):focus {
+  border-color: var(--signal);
+  box-shadow: 0 0 0 2px rgb(85 223 255 / 30%);
+}
+
+.genz-ui body .field-error,
+.genz-ui body .debit,
+.genz-ui body[data-page="dashboard"] .activity-amount.debit {
+  color: #ffabc1;
+}
+
+.genz-ui body form [aria-invalid="true"] {
+  border-color: #ff91b0;
+}
+
+.genz-ui body .api-message,
+.genz-ui body.online-banking #auth-message {
+  color: #ffd9e3;
+  border-color: #875167;
+  background: #301d2b;
+}
+
+.genz-ui body .api-message.success,
+.genz-ui body.online-banking #auth-message.success {
+  color: #a4f6d3;
+  border-color: #3d7c69;
+  background: #112b29;
+}
+
+.genz-ui body .credit,
+.genz-ui body[data-page="dashboard"] .activity-amount.credit {
+  color: #83ecc3;
+}
+
+.genz-ui body.app-page .accounts-list .balance strong,
+.genz-ui body[data-page="dashboard"] .balance-definition dd {
+  color: var(--ink);
+}
+
+.genz-ui body :is(.table-wrap, .emi-result) th {
+  color: var(--ink-muted);
+  background: var(--surface);
+}
+
+.genz-ui body tbody tr:hover {
+  background: var(--surface);
+}

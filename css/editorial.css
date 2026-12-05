@@ -1163,6 +1163,7 @@ body.online-banking #auth-message {
 
 .online-banking .auth-security a { color: #07578f; }
 
+/* Responsive layout */
 @media (max-width: 660px) {
   body.online-banking .page { grid-template-columns: 1fr; }
   .online-banking .auth-overview { border-radius: 15px 15px 0 0; }
@@ -1304,4 +1305,25 @@ body.online-banking #auth-message {
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
   }
+}
+
+body.marketing-page .fallback-menu-link,
+body.marketing-page .fallback-menu-close { display: none; }
+
+@media (max-width: 820px) {
+  body.marketing-page header.bank-header:has(.fallback-menu-link):not(.menu-ready) .menu:not(:target) { display: none; }
+
+  body.marketing-page header:not(.menu-ready) .fallback-menu-link,
+  body.marketing-page header:not(.menu-ready) .fallback-menu-close {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px;
+    color: var(--ink);
+    font-size: .9rem;
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+
+  body.marketing-page .fallback-menu-link { order: 2; }
 }

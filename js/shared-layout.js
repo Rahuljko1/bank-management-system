@@ -1,6 +1,8 @@
 // Shared site chrome and session actions for the static learning pages.
 import { api } from './api.js';
 import { showAdminNav } from './features.js';
+import { initUiStyleSwitch } from './ui-style-switch.js';
+
 const protectedPage = ['dashboard', 'accounts', 'transactions', 'transfer', 'profile', 'beneficiaries', 'bills', 'support', 'admin'].includes(document.body.dataset.page);
 const homeHref = protectedPage ? 'dashboard.html' : 'homepage.html';
 const homeLabel = protectedPage ? 'Smart Bank dashboard' : 'Smart Bank home';
@@ -15,18 +17,13 @@ const navigationLinks = protectedPage
 const main = document.querySelector('main');
 if (main) {
   if (!main.id) main.id = 'main-content';
-  const skipLink = document.createElement('a');
-  skipLink.className = 'skip-link';
-  skipLink.href = '#main-content';
-  skipLink.textContent = 'Skip to main content';
   const firstContent = document.querySelector('header') || main;
   const existingBanner = document.querySelector('.fictional-banner');
-  if (existingBanner) existingBanner.before(skipLink);
-  else {
+  if (!existingBanner) {
     const fictionalBanner = document.createElement('div');
     fictionalBanner.className = 'fictional-banner';
     fictionalBanner.textContent = 'Smart Bank demo · All accounts and transactions are fictional.';
-    firstContent.before(skipLink, fictionalBanner);
+    firstContent.before(fictionalBanner);
   }
 }
 
@@ -43,6 +40,11 @@ if (header && !header.classList.contains('bank-header')) {
     <div class="log"><a class="account-login" href="login.html">Login</a><button type="button" data-logout hidden>Logout</button></div>`;
 }
 
+if (!['admin', 'admin-login'].includes(document.body.dataset.page)) {
+  initUiStyleSwitch();
+}
+
+// Responsive navigation
 const menuToggle = document.querySelector('.menu-toggle');
 const primaryNavigation = document.querySelector('#primary-navigation');
 if (menuToggle && primaryNavigation) {
@@ -117,6 +119,7 @@ document.querySelectorAll('[data-logout]').forEach((button) => {
   });
 });
 
+// Session navigation
 const loginLink = document.querySelector('.log a[href="login.html"]');
 const logoutButton = document.querySelector('[data-logout]');
 if (loginLink && logoutButton) {

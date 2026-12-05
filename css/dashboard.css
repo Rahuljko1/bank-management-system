@@ -520,6 +520,7 @@ body[data-page="dashboard"] [tabindex]:focus-visible {
   outline-offset: 3px;
 }
 
+/* Responsive layout */
 @media (min-width: 760px) {
   body[data-page="dashboard"] header.bank-header,
   body[data-page="dashboard"] .fictional-banner {

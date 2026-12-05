@@ -41,6 +41,35 @@ header.site-header { min-height: 80px; }
   text-align: center;
 }
 
+.auth-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: var(--space-2, 12px);
+}
+body.auth-page .auth-actions button[type="submit"] { flex: 1; margin-top: 0; }
+
+body :is(header.bank-header .log, .auth-actions) button.ui-style-switch[type="button"] {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--ink-rule, #c7d2e0);
+  border-radius: 10px;
+  color: var(--ink, #123456);
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+body :is(header.bank-header .log, .auth-actions) button.ui-style-switch:hover {
+  color: var(--signal, #075fa1);
+  border-color: currentColor;
+}
+.ui-style-switch[aria-pressed="false"] .theme-sun,
+.ui-style-switch[aria-pressed="true"] .theme-moon { display: none; }
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -185,6 +214,7 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 }
 .footer-more[open] .footer-links { padding-block: 4px; }
 
+/* Responsive layout */
 @media (max-width: 820px) {
   header.bank-header { align-items: center; gap: .65rem; padding: .75rem 1rem; }
   header.bank-header .logo { flex: 1 1 auto; min-width: 0; width: auto; }

@@ -198,6 +198,7 @@ button:focus-visible {
     margin: 24px 0 0;
 }
 
+/* Responsive layout */
 @media (max-width: 460px) {
     .page {
         padding: 16px;

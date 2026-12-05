@@ -405,6 +405,7 @@ th {
   background: var(--navy);
 }
 
+/* Responsive layout */
 @media (max-width: 760px) {
   .top {
     align-items: flex-start;

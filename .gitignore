@@ -13,6 +13,3 @@ coverage/
 # Local runtime files
 server/current-tunnel-url.txt
 server/tunnel-logs/
-# Local runtime files
-server/current-tunnel-url.txt
-server/tunnel-logs/

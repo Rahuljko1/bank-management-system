@@ -7,9 +7,11 @@
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
     <meta name="description" content="Sign in or create a Smart Bank account to explore the banking interface.">
     <title>Smart Bank | Login</title>
+    <script src="../js/theme-init.js"></script>
     <link rel="stylesheet" href="../css/login.css">
     <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/editorial.css">
+    <link rel="stylesheet" href="../css/genz-ui.css">
 </head>
 
 <body class="auth-page online-banking">
@@ -40,7 +42,9 @@
                     <a href="forgot-password.html">Forgot password?</a>
                 </div>
 
-                <button type="submit">Login</button>
+                <div class="auth-actions">
+                    <button type="submit">Login</button>
+                </div>
             </form>
 
             <p class="new-user">New to Smart Bank? <button class="link-button" id="show-signup" type="button">Open a demo account</button></p>
@@ -66,7 +70,9 @@
                 <label for="confirm-password">Confirm password</label>
                 <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required>
 
-                <button type="submit">Create account</button>
+                <div class="auth-actions">
+                    <button type="submit">Create account</button>
+                </div>
             </form>
 
             <p class="new-user">Already have an account? <button class="link-button" id="show-login" type="button">Sign

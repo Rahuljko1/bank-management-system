@@ -37,6 +37,7 @@ async function checkSession(options = {}) {
   }
 }
 
+// Dashboard overview
 function dashboardDate(value) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return { label: 'Recent', datetime: '' };
@@ -120,6 +121,7 @@ async function renderDashboard(user) {
   }
 }
 
+// Accounts and transaction history
 async function renderAccounts() {
   const container = document.querySelector('[data-accounts-list]');
   setLoading(container);
@@ -209,6 +211,7 @@ async function initTransactions() {
   await loadTransactions(currentPage);
 }
 
+// Money transfers
 async function initTransfer() {
   const form = document.querySelector('#transfer-form');
   const select = form.elements.fromAccountId;
@@ -401,6 +404,7 @@ function initLoanCalculator() {
   });
 }
 
+// Page initialization
 async function start() {
   if (page === 'forgot-password') initForgotPassword();
   if (page === 'loans') initLoanCalculator();
