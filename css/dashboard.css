@@ -587,3 +587,11 @@ body[data-page="dashboard"] [tabindex]:focus-visible {
     text-align: left;
   }
 }
+/* Mobile: menu button on the far left, before the logo */
+@media (max-width: 820px) {
+
+  body[data-page="dashboard"] header.bank-header .menu-toggle,
+  body[data-page="dashboard"] header.bank-header .fallback-menu-link {
+    order: -1;
+  }
+}
