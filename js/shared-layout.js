@@ -1,57 +1,29 @@
 // Shared site chrome and session actions for the static learning pages.
 import { api } from './api.js';
-import { showAdminNav } from './features.js';
-import { initUiStyleSwitch } from './ui-style-switch.js';
+import './site-ui.js';
 
 const protectedPage = ['dashboard', 'accounts', 'transactions', 'transfer', 'profile', 'beneficiaries', 'bills', 'support', 'admin'].includes(document.body.dataset.page);
 const main = document.querySelector('main');
 if (main && !main.id) main.id = 'main-content';
 
-const header = document.querySelector('header');
-if (!['admin', 'admin-login'].includes(document.body.dataset.page)) {
-  initUiStyleSwitch();
-}
-
-// Responsive navigation
-const menuToggle = document.querySelector('.menu-toggle');
-const primaryNavigation = document.querySelector('#primary-navigation');
-if (menuToggle && primaryNavigation) {
-  menuToggle.hidden = false;
-  header.classList.add('menu-ready');
-  function setMenuOpen(open) {
-    menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-    primaryNavigation.classList.toggle('is-open', open);
-  }
-  menuToggle.addEventListener('click', () => {
-    setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
-  });
-  primaryNavigation.addEventListener('click', (event) => {
-    if (event.target.closest('a')) setMenuOpen(false);
-  });
-  const mobileLayout = window.matchMedia('(max-width: 820px)');
-  mobileLayout.addEventListener('change', () => setMenuOpen(false));
-  window.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && primaryNavigation.classList.contains('is-open')) {
-      setMenuOpen(false);
-      menuToggle.focus();
-    }
-  });
-}
-
-document.querySelectorAll('#primary-navigation a').forEach((link) => {
-  const target = new URL(link.href, window.location.href);
-  if (!target.hash && target.pathname === window.location.pathname) {
-    link.setAttribute('aria-current', 'page');
-  }
-});
-
 document.querySelectorAll('[data-logout]').forEach((button) => {
+  const status = document.createElement('p');
+  status.className = 'logout-status';
+  status.setAttribute('role', 'alert');
+  status.hidden = true;
+  (button.closest('header') || button).insertAdjacentElement('afterend', status);
   button.addEventListener('click', async () => {
+    if (button.disabled) return;
     button.disabled = true;
-    try { await api('/logout', { method: 'POST' }); }
-    catch (error) { console.error(error.message); }
-    window.location.replace('login.html');
+    status.hidden = true;
+    try {
+      await api('/logout', { method: 'POST' });
+      window.location.replace('login.html');
+    } catch {
+      status.textContent = 'Logout could not be confirmed. Please try again.';
+      status.hidden = false;
+      button.disabled = false;
+    }
   });
 });
 
@@ -73,7 +45,9 @@ if (loginLink && logoutButton) {
         bankingLogin.textContent = 'Go to your dashboard';
         bankingLogin.href = 'dashboard.html';
       }
-      if (user.role === 'admin') showAdminNav();
+      if (user.role === 'admin') {
+        import('./features.js').then(({ showAdminNav }) => showAdminNav()).catch(console.error);
+      }
     }).catch(() => {
       loginLink.textContent = 'Login';
       loginLink.href = 'login.html';

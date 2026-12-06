@@ -8,6 +8,7 @@
     <meta name="description" content="Sign in or create a Smart Bank account to explore the banking interface.">
     <title>Smart Bank | Login</title>
     <script src="../js/theme-init.js"></script>
+    <script type="module" src="../js/site-ui.js"></script>
     <link rel="stylesheet" href="../css/login.css">
     <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/editorial.css">
@@ -36,7 +37,7 @@
                 <input id="username" name="email" type="email" autocomplete="username" required>
 
                 <label for="password">Password</label>
-                <input id="password" name="password" type="password" autocomplete="current-password" required>
+                <span class="password-field"><input id="password" name="password" type="password" autocomplete="current-password" required><button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false">Show</button></span>
 
                 <div class="options">
                     <a href="forgot-password.html">Forgot password?</a>
@@ -44,7 +45,8 @@
 
                 <div class="auth-actions">
                     <button type="submit">Login</button>
-                </div>
+                    <button type="button" class="ui-style-switch" aria-label="Gen Z interface" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="theme-moon" d="M20.7 13.1A8.7 8.7 0 0 1 10.9 3.3a8.8 8.8 0 1 0 9.8 9.8Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 1.5v2m0 17v2M1.5 12h2m17 0h2M4.6 4.6 6 6m12 12 1.4 1.4m0-14.8L18 6M6 18l-1.4 1.4"/></g></svg></button>
+        </div>
             </form>
 
             <p class="new-user">New to Smart Bank? <button class="link-button" id="show-signup" type="button">Open a demo account</button></p>
@@ -65,14 +67,15 @@
                 <input id="email" name="email" type="email" autocomplete="email" required>
 
                 <label for="new-password">Password</label>
-                <input id="new-password" name="password" type="password" autocomplete="new-password" minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}" title="Use at least 8 characters with uppercase, lowercase, a number, and a symbol" required>
+                <span class="password-field"><input id="new-password" name="password" type="password" autocomplete="new-password" minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}" title="Use at least 8 characters with uppercase, lowercase, a number, and a symbol" required><button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false">Show</button></span>
 
                 <label for="confirm-password">Confirm password</label>
-                <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required>
+                <span class="password-field"><input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required><button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false">Show</button></span>
 
                 <div class="auth-actions">
                     <button type="submit">Create account</button>
-                </div>
+                    <button type="button" class="ui-style-switch" aria-label="Gen Z interface" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="theme-moon" d="M20.7 13.1A8.7 8.7 0 0 1 10.9 3.3a8.8 8.8 0 1 0 9.8 9.8Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 1.5v2m0 17v2M1.5 12h2m17 0h2M4.6 4.6 6 6m12 12 1.4 1.4m0-14.8L18 6M6 18l-1.4 1.4"/></g></svg></button>
+        </div>
             </form>
 
             <p class="new-user">Already have an account? <button class="link-button" id="show-login" type="button">Sign

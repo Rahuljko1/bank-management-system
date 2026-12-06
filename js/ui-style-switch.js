@@ -5,6 +5,8 @@ export function initUiStyleSwitch() {
   if (!actions.length) return;
 
   const buttons = Array.from(actions, (group) => {
+    const existing = group.querySelector('.ui-style-switch');
+    if (existing) return existing;
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'ui-style-switch';

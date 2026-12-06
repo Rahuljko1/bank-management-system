@@ -98,9 +98,22 @@
 
 .genz-ui body.home-redesign .access-panel,
 .genz-ui body.online-banking .page,
-.genz-ui body[data-page="dashboard"] :is(.account-index, .quick-moves, .activity-panel) {
+.genz-ui body[data-page="dashboard"] :is(.account-index, .quick-moves, .activity-panel),
+.genz-ui body[data-page="dashboard"] .box[aria-labelledby="reports-title"] {
   background: var(--surface);
   box-shadow: 0 14px 40px rgb(0 0 0 / 22%);
+}
+
+.genz-ui body[data-page="dashboard"] .box[aria-labelledby="reports-title"] {
+  border-color: var(--ink-rule);
+}
+
+.genz-ui body[data-page="dashboard"] #reports-title {
+  color: var(--ink);
+}
+
+.genz-ui body[data-page="dashboard"] .box[aria-labelledby="reports-title"] p {
+  color: var(--ink-muted);
 }
 
 .genz-ui body.home-redesign .access-panel li a,

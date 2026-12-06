@@ -64,12 +64,15 @@ function validateField(field, reveal = true) {
 }
 
 document.querySelectorAll('input[type="password"]').forEach((field) => {
-  const wrapper = document.createElement('span');
-  wrapper.className = 'password-field';
-  field.replaceWith(wrapper);
-  wrapper.append(field);
+  let wrapper = field.parentElement;
+  if (!wrapper.classList.contains('password-field')) {
+    wrapper = document.createElement('span');
+    wrapper.className = 'password-field';
+    field.replaceWith(wrapper);
+    wrapper.append(field);
+  }
 
-  const toggle = document.createElement('button');
+  const toggle = wrapper.querySelector('.password-toggle') || document.createElement('button');
   toggle.type = 'button';
   toggle.className = 'password-toggle';
   toggle.textContent = 'Show';

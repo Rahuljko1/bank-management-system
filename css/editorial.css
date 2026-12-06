@@ -1,5 +1,11 @@
 [hidden] { display: none !important; }
 
+/* The head bootstrap selects the correct form before deferred modules arrive. */
+html[data-auth-mode="signup"] body.auth-page #login-box,
+html[data-auth-mode="login"] body.auth-page #signup-box { display: none; }
+html[data-auth-mode="signup"] body.auth-page #signup-box,
+html[data-auth-mode="login"] body.auth-page #login-box { display: block; }
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
@@ -1220,6 +1226,33 @@ body.online-banking #auth-message {
 }
 
 @media (max-width: 820px) {
+  body:is(.marketing-page, .app-page) header.bank-header {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+  }
+
+  body:is(.marketing-page, .app-page) header.bank-header .logo {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    width: auto;
+    margin: 0;
+  }
+
+  body:is(.marketing-page, .app-page) header.bank-header .log {
+    grid-column: 3;
+    grid-row: 1;
+    width: auto;
+    margin: 0;
+  }
+
+  body:is(.marketing-page, .app-page) header.bank-header :is(.menu-toggle, .fallback-menu-link) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
   body.marketing-page header.bank-header .menu-toggle,
   body.app-page header.bank-header .menu-toggle {
     display: block;
@@ -1227,6 +1260,8 @@ body.online-banking #auth-message {
 
   body.marketing-page header.bank-header .menu,
   body.app-page header.bank-header .menu {
+    grid-column: 1 / -1;
+    grid-row: 2;
     order: 4;
     width: 100%;
     margin: 0;
@@ -1244,6 +1279,26 @@ body.online-banking #auth-message {
   body.marketing-page header.bank-header .menu-bar a,
   body.app-page header.bank-header .menu-bar a {
     padding: 12px 0;
+  }
+}
+
+@media (max-width: 420px) {
+  body:is(.marketing-page, .app-page) header.bank-header .logo { gap: 6px; }
+  body:is(.marketing-page, .app-page) header.bank-header .logo img { width: 32px; height: 32px; }
+  body:is(.marketing-page, .app-page) header.bank-header .brand-name { font-size: .9rem; }
+  body:is(.marketing-page, .app-page) header.bank-header .log .account-login { padding-inline: 12px; }
+
+  /* Keep every session action visible when Dashboard and Logout are present. */
+  body:is(.marketing-page, .app-page) header.bank-header:has([data-logout]:not([hidden])) .logo {
+    grid-column: 2 / -1;
+  }
+  body:is(.marketing-page, .app-page) header.bank-header:has([data-logout]:not([hidden])) .log {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    justify-self: end;
+  }
+  body:is(.marketing-page, .app-page) header.bank-header:has([data-logout]:not([hidden])) .menu {
+    grid-row: 3;
   }
 }
 

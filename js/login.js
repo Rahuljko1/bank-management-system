@@ -5,6 +5,7 @@ const signupBox = document.querySelector('#signup-box');
 const message = document.querySelector('#auth-message');
 const setMode = (mode, focus = false) => {
   const signup = mode === 'signup';
+  document.documentElement.dataset.authMode = signup ? 'signup' : 'login';
   loginBox.classList.toggle('hide', signup);
   signupBox.classList.toggle('hide', !signup);
   window.history.replaceState(null, '', signup ? '#signup' : '#login');

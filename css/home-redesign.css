@@ -256,12 +256,8 @@ body.home-redesign {
 
 
 
-@media (max-width: 760px) {
-  .home-redesign .hero-layout,
+@media (max-width: 820px) {
   .home-redesign .service-directory { grid-template-columns: 1fr; }
-
-  .home-redesign .hero-intro h1 { max-width: 18ch; }
-  .home-redesign .hero-art { display: none; }
   .home-redesign .notice-board { flex-direction: column; align-items: flex-start; }
 
   .home-redesign .service-directory section { padding-inline: 0; }
@@ -272,12 +268,18 @@ body.home-redesign {
   }
 }
 
+@media (max-width: 760px) {
+  .home-redesign .hero-layout { grid-template-columns: 1fr; }
+  .home-redesign .hero-intro h1 { max-width: 18ch; }
+  .home-redesign .hero-art { display: none; }
+}
+
 @media (max-width: 420px) {
   .home-redesign .banking-wrap { width: calc(100% - 32px); }
   .home-redesign .hero-layout { padding-block: 22px 44px; }
   .home-redesign .hero-intro > p:not(.home-kicker) { margin-top: 12px; }
-  .home-redesign .primary-actions { margin-top: 18px; gap: 8px; }
-  .home-redesign .bank-action { min-height: 44px; padding: 8px 12px; }
+  .home-redesign .primary-actions { flex-direction: column; margin-top: 18px; gap: 8px; }
+  .home-redesign .bank-action { width: 100%; min-height: 44px; padding: 8px 12px; }
   .home-redesign .access-panel li a { grid-template-columns: 1fr; align-content: start; }
   .home-redesign .access-arrow { display: none; }
   .home-redesign .access-panel small { display: none; }

@@ -8,6 +8,7 @@
     <meta name="description" content="Review your Smart Bank profile and account details.">
     <title>Smart Bank | Profile</title>
     <script src="../js/theme-init.js"></script>
+    <script type="module" src="../js/site-ui.js"></script>
     <link rel="stylesheet" href="../css/app.css">
     <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;display=swap">
@@ -22,7 +23,7 @@
             <span class="brand-name">Smart Bank</span>
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation menu" hidden><span></span><span></span><span></span></button>
-        <a class="fallback-menu-link" href="#primary-navigation">Menu</a>
+        <a class="fallback-menu-link" href="#primary-navigation" aria-label="Open navigation menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></a>
         <nav class="menu" id="primary-navigation" aria-label="Banking navigation">
             <ul class="menu-bar">
                 <li><a href="dashboard.html">Overview</a></li>
@@ -38,7 +39,8 @@
         </nav>
         <div class="log">
             <a class="account-login" hidden href="login.html">Login</a>
-            <button type="button" data-logout hidden>Logout</button>
+            <button type="button" data-logout>Logout</button>
+            <button type="button" class="ui-style-switch" aria-label="Gen Z interface" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="theme-moon" d="M20.7 13.1A8.7 8.7 0 0 1 10.9 3.3a8.8 8.8 0 1 0 9.8 9.8Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 1.5v2m0 17v2M1.5 12h2m17 0h2M4.6 4.6 6 6m12 12 1.4 1.4m0-14.8L18 6M6 18l-1.4 1.4"/></g></svg></button>
         </div>
     </header>
     <main id="main-content" class="page app-content">
@@ -50,7 +52,7 @@
         </section>
         <section class="box narrow-panel stacked-panel">
             <h2>Change password</h2>
-            <form id="change-password-form"><label for="current-password">Current password</label><input id="current-password" name="currentPassword" type="password" autocomplete="current-password" required><label for="updated-password">New password</label><input id="updated-password" name="newPassword" type="password" autocomplete="new-password" minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}" required><button type="submit">Change password</button></form>
+            <form id="change-password-form"><label for="current-password">Current password</label><span class="password-field"><input id="current-password" name="currentPassword" type="password" autocomplete="current-password" required><button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false">Show</button></span><label for="updated-password">New password</label><span class="password-field"><input id="updated-password" name="newPassword" type="password" autocomplete="new-password" minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}" required><button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false">Show</button></span><button type="submit">Change password</button></form>
         </section>
     </main>
     <footer class="footer" id="site-footer" aria-label="Site footer">
