@@ -292,9 +292,7 @@ async function initTransfer() {
       }
       challengeId = result.challengeId;
       const demo = document.querySelector('[data-demo-otp]');
-      demo.textContent = result.developmentOtp
-        ? `Demo OTP: ${result.developmentOtp}`
-        : 'Demo OTP was printed in the API server console. It is not sent by SMS.';
+      demo.textContent = result.delivery === 'email' ? 'OTP sent to your registered email. Check your inbox.' : `Open this temporary file on the API server computer and enter its OTP: ${result.otpFile}. No SMS is sent.`;
       document.querySelector('[data-otp-expiry]').textContent = `Expires ${dateText(result.expiresAt)}. ${result.attemptsRemaining} attempts.`;
       otpForm.reset();
       review.hidden = true;
@@ -358,29 +356,43 @@ async function initProfile(user) {
 function initForgotPassword() {
   const requestForm = document.querySelector('#reset-request-form');
   const resetForm = document.querySelector('#reset-form');
-  const output = document.querySelector('[data-reset-token]');
+  const output = document.querySelector('[data-reset-otp]');
+  let requestId;
   requestForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!requestForm.reportValidity()) return;
+    const button = requestForm.querySelector('[type="submit"]');
+    button.disabled = true;
+    requestId = undefined;
+    resetForm.hidden = true;
+    output.hidden = true;
+    resetForm.reset();
     try {
       const result = await api('/reset-password/request', json({ email: requestForm.elements.email.value }));
       showMessage(message, result.message, 'success');
-      if (result.developmentResetToken) {
-        output.hidden = false;
-        output.textContent = `Development token: ${result.developmentResetToken}`;
-        resetForm.elements.token.value = result.developmentResetToken;
-      }
+      requestId = result.requestId;
+      output.hidden = false;
+      output.textContent = result.delivery === 'email' ? `OTP sent to your email if it is registered. Expires ${dateText(result.expiresAt)}. ${result.attemptsRemaining} attempts.` : `On the API server computer, open ${result.otpDirectory} and find the file starting with password-reset-${requestId}. Enter its 6-digit OTP below. Expires ${dateText(result.expiresAt)}. ${result.attemptsRemaining} attempts.`;
       resetForm.hidden = false;
     } catch (error) { showMessage(message, error.message); }
+    finally { button.disabled = false; }
   });
   resetForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (!resetForm.reportValidity()) return;
+    if (!requestId || !resetForm.reportValidity()) return;
+    const button = resetForm.querySelector('[type="submit"]');
+    button.disabled = true;
+    const requestButton = requestForm.querySelector('[type="submit"]');
+    requestButton.disabled = true;
     try {
-      const result = await api('/reset-password', json({ token: resetForm.elements.token.value, newPassword: resetForm.elements.newPassword.value }));
+      const result = await api('/reset-password', json({ requestId, otp: resetForm.elements.otp.value.trim(), newPassword: resetForm.elements.newPassword.value }));
       showMessage(message, result.message, 'success');
       resetForm.reset();
+      resetForm.hidden = true;
+      output.hidden = true;
+      requestId = undefined;
     } catch (error) { showMessage(message, error.message); }
+    finally { button.disabled = false; requestButton.disabled = false; }
   });
 }
 

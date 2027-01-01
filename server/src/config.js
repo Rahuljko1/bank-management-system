@@ -50,7 +50,14 @@ module.exports = {
   },
   fictionalStartingBalance: process.env.FICTIONAL_STARTING_BALANCE || '10000.00',
   sessionTtlMinutes: Math.max(5, Number(process.env.SESSION_TTL_MINUTES || 60)),
-  resetTokenTtlMinutes: Math.max(5, Number(process.env.PASSWORD_RESET_TOKEN_TTL_MINUTES || 15)),
   otpTtlMinutes: Math.min(30, Math.max(1, Number(process.env.OTP_TTL_MINUTES || 5))),
-  otpMaxAttempts: Math.min(10, Math.max(1, Number(process.env.OTP_MAX_ATTEMPTS || 5)))
+  otpMaxAttempts: Math.min(10, Math.max(1, Number(process.env.OTP_MAX_ATTEMPTS || 5))),
+  mail: {
+    host: process.env.SMTP_HOST || 'smtp.gmail.com',
+    port: Number(process.env.SMTP_PORT || 465),
+    secure: String(process.env.SMTP_SECURE || 'true') === 'true',
+    user: process.env.SMTP_USER || '',
+    pass: process.env.SMTP_PASS || '',
+    from: process.env.SMTP_FROM || ''
+  }
 };

@@ -23,6 +23,10 @@ async function migrate() {
   await ensureColumn('users', 'role', "role ENUM('user', 'admin') NOT NULL DEFAULT 'user'");
   await ensureColumn('accounts', 'status', "status ENUM('active', 'blocked') NOT NULL DEFAULT 'active'");
   await ensureColumn('transactions', 'category', "category VARCHAR(40) NOT NULL DEFAULT 'transfer'");
+  await ensureColumn('password_reset_tokens', 'otp_salt', 'otp_salt CHAR(32) NULL');
+  await ensureColumn('password_reset_tokens', 'otp_hash', 'otp_hash CHAR(64) NULL');
+  await ensureColumn('password_reset_tokens', 'attempts', 'attempts TINYINT UNSIGNED NOT NULL DEFAULT 0');
+  await ensureColumn('password_reset_tokens', 'max_attempts', 'max_attempts TINYINT UNSIGNED NOT NULL DEFAULT 5');
 
   await pool.execute(`CREATE TABLE IF NOT EXISTS beneficiaries (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,

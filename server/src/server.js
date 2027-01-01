@@ -1,6 +1,14 @@
 const config = require('./config');
 const pool = require('./db');
 const app = require('./app');
+const otpFiles = require('./utils/otp-file');
+
+if (!config.isProduction) {
+  const cleanup = () => otpFiles.cleanupExpired().catch(() => console.error('Could not clean expired demo OTP files.'));
+  cleanup();
+  setInterval(cleanup, 60 * 1000).unref();
+  console.log(`Local demo OTP folder: ${otpFiles.directory}`);
+}
 
 async function warnIfMigrationMissing() {
   try {

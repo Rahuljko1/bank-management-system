@@ -71,7 +71,13 @@ app.get('/health', async (req, res, next) => {
 });
 // Serve the static frontend before protected route middleware. API paths have
 // no matching static files, so they continue to the API routers below.
-app.use(express.static(path.resolve(__dirname, '../..')));
+const frontendRoot = path.resolve(__dirname, '../..');
+for (const dir of ['pages', 'css', 'js', 'images']) {
+  app.use(`/${dir}`, express.static(path.join(frontendRoot, dir), { dotfiles: 'deny', index: false }));
+}
+app.get('/', (req, res) => res.sendFile(path.join(frontendRoot, 'index.html')));
+app.get('/index.html', (req, res) => res.sendFile(path.join(frontendRoot, 'index.html')));
+app.get('/404.html', (req, res) => res.sendFile(path.join(frontendRoot, '404.html')));
 app.use(authRoutes);
 app.use(bankingRoutes);
 app.use(beneficiaryRoutes);

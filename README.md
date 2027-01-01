@@ -34,7 +34,9 @@ Run `npm test` in `server` for utility tests. See [server/TESTING.md](server/TES
 
 ## Demo limitations
 
-- OTP is displayed only in development/server console; no SMS is sent.
-- Password-reset token is returned only in development; no email is sent.
+- Transfers and password resets use six-digit OTPs delivered through local temporary JSON files in development; no SMS or email is sent. The page shows the folder/file to open on the API server computer. OTP values are not returned in API responses or printed to the console.
+- OTP files live outside the web root in the operating system temp folder (`smart-bank-otps-<project-id>`). Each challenge has a separate file containing its purpose, request ID, OTP and expiry. Files are removed on success, replacement, or attempt exhaustion; expired files are cleaned while the server runs and after restart. Database hashes remain the source of truth for verification.
+- Both flows use `OTP_TTL_MINUTES` (default 5) and `OTP_MAX_ATTEMPTS` (default 5). Run `npm run migrate` from `server` before using password-reset OTPs with an existing database. The previous reset-token API is replaced by `{ requestId, otp, newPassword }`.
+- Temp-file OTP issuance is disabled in production because no delivery provider is connected.
 - No real bank, card, biller, investment, payment gateway or customer-support system is connected.
 - The biller account is a local fictional ledger account created by the app.

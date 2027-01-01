@@ -8,6 +8,7 @@ const { buildLedgerFilters, LEDGER_SELECT, LEDGER_FROM } = require('../utils/led
 const { readTransferInput, readIdempotencyKey } = require('../utils/transfer-input');
 const { toCsv } = require('../utils/csv');
 const { createDemoOtp, createOtpSalt, hashOtp, otpMatches } = require('../utils/otp');
+const emailOtp = require('../utils/email-otp');
 const { parseId } = require('../utils/ids');
 
 const router = Router();
@@ -66,12 +67,14 @@ router.get('/transactions', async (req, res, next) => {
 });
 
 router.post('/transfer-challenges', async (req, res, next) => {
+  if (config.isProduction && !emailOtp.isConfigured()) return res.status(503).json({ error: 'Email OTP is not configured on the server.' });
   const key = readIdempotencyKey(req.get('Idempotency-Key'));
   if (key.error) return res.status(400).json({ error: key.error });
   const parsed = readTransferInput(req.body || {});
   if (parsed.error) return res.status(400).json({ error: parsed.error });
   const transfer = parsed.value;
   const connection = await pool.getConnection();
+  let savedOtp;
   try {
     await connection.beginTransaction();
     const [completed] = await connection.execute(
@@ -97,14 +100,11 @@ router.post('/transfer-challenges', async (req, res, next) => {
     if (senderCents < transfer.cents) { await connection.rollback(); return res.status(409).json({ error: 'Insufficient fictional balance.' }); }
 
     const otp = createDemoOtp();
-    if (process.env.NODE_ENV === 'development') {
-      console.log(`[DEV OTP] ${otp}`);
-    }
     const salt = createOtpSalt();
     const otpHash = hashOtp(otp, salt);
     const expiresAt = new Date(Date.now() + config.otpTtlMinutes * 60 * 1000);
     const [existing] = await connection.execute(
-      'SELECT id, request_hash AS requestHash, consumed_at AS consumedAt FROM transfer_challenges WHERE user_id = ? AND idempotency_key = ? FOR UPDATE',
+      'SELECT id, request_hash AS requestHash, otp_hash AS otpHash, consumed_at AS consumedAt FROM transfer_challenges WHERE user_id = ? AND idempotency_key = ? FOR UPDATE',
       [req.session.userId, key.idempotencyKey]
     );
     let challengeId;
@@ -129,18 +129,23 @@ router.post('/transfer-challenges', async (req, res, next) => {
       );
       challengeId = inserted.insertId;
     }
+    const [users] = await connection.execute('SELECT email FROM users WHERE id = ? LIMIT 1', [req.session.userId]);
+    const delivered = await emailOtp.deliverOtp({ to: users[0].email, purpose: 'transfer', requestId: challengeId, otpHash, otp, expiresAt });
+    savedOtp = { challengeId, otpHash };
     await connection.commit();
-    console.log(`[smart-bank demo OTP] challenge ${challengeId} code ${otp} (fictional, not sent by SMS)`);
+    if (existing[0]) await emailOtp.discard('transfer', challengeId, existing[0].otpHash);
     const payload = {
       challengeId,
       expiresAt: expiresAt.toISOString(),
       attemptsRemaining: config.otpMaxAttempts,
+      delivery: delivered.delivery,
+      ...(delivered.otpFile ? { otpFile: delivered.otpFile } : {}),
       fictional: true
     };
-    if (!config.isProduction) payload.developmentOtp = otp;
     return res.status(201).json(payload);
   } catch (error) {
     await connection.rollback();
+    if (savedOtp) await emailOtp.discard('transfer', savedOtp.challengeId, savedOtp.otpHash);
     return next(error);
   } finally { connection.release(); }
 });
@@ -185,6 +190,7 @@ router.post('/transfer', async (req, res, next) => {
     }
     if (!Number(challenge.isCurrent)) {
       await connection.rollback();
+      await emailOtp.discard('transfer', challenge.id, challenge.otpHash);
       return res.status(400).json({ error: 'This OTP has expired. Start the transfer again.' });
     }
     if (Number(challenge.attempts) >= Number(challenge.maxAttempts)) {
@@ -195,6 +201,7 @@ router.post('/transfer', async (req, res, next) => {
       await connection.execute('UPDATE transfer_challenges SET attempts = attempts + 1 WHERE id = ?', [challenge.id]);
       await connection.commit();
       const remaining = Number(challenge.maxAttempts) - Number(challenge.attempts) - 1;
+      if (remaining === 0) await emailOtp.discard('transfer', challenge.id, challenge.otpHash);
       const error = remaining > 0
         ? `That OTP is incorrect. ${remaining} attempt${remaining === 1 ? '' : 's'} remaining.`
         : 'Too many incorrect OTP attempts. Start the transfer again.';
@@ -237,6 +244,7 @@ router.post('/transfer', async (req, res, next) => {
       [JSON.stringify(result), req.session.userId, key.idempotencyKey]
     );
     await connection.commit();
+    await emailOtp.discard('transfer', challenge.id, challenge.otpHash);
     return res.status(201).json(result);
   } catch (error) {
     await connection.rollback();
