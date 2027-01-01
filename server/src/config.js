@@ -12,8 +12,10 @@ const sessionSecret = required('SESSION_SECRET');
 if (sessionSecret.length < 32) {
   throw new Error('SESSION_SECRET must contain at least 32 characters.');
 }
-const allowedOrigins = (process.env.FRONTEND_ORIGINS || 'http://127.0.0.1:5500')
-  .split(',').map((origin) => origin.trim()).filter(Boolean);
+const allowedOrigins = [...new Set([
+  ...(process.env.FRONTEND_ORIGINS || 'http://127.0.0.1:5500').split(',').map((origin) => origin.trim()).filter(Boolean),
+  ...(isProduction ? [] : ['http://localhost:4000', 'http://127.0.0.1:4000'])
+])];
 if (isProduction) {
   if (!process.env.FRONTEND_ORIGINS || !allowedOrigins.length) {
     throw new Error('Set FRONTEND_ORIGINS to the HTTPS frontend origin(s) in production.');
