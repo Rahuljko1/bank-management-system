@@ -30,7 +30,7 @@ const sessionStore = new MySQLStore({
 });
 
 app.disable('x-powered-by');
-app.use(helmet());
+app.use(helmet({ contentSecurityPolicy: { directives: { upgradeInsecureRequests: null } } }));
 app.use(cors({
   origin(origin, callback) {
     if (!origin || config.allowedOrigins.includes(origin)) return callback(null, true);
