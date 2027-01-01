@@ -389,10 +389,7 @@ function initForgotPassword() {
     try {
       const result = await api('/reset-password', json({ requestId, otp: resetForm.elements.otp.value.trim(), newPassword: resetForm.elements.newPassword.value }));
       showMessage(message, result.message, 'success');
-      resetForm.reset();
-      resetForm.hidden = true;
-      output.hidden = true;
-      requestId = undefined;
+      window.location.assign('dashboard.html');
     } catch (error) { showMessage(message, error.message); }
     finally { button.disabled = false; requestButton.disabled = false; }
   });

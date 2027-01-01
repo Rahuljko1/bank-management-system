@@ -240,8 +240,10 @@ router.post('/reset-password', authLimiter, async (req, res, next) => {
     await connection.execute('UPDATE users SET password_hash = ? WHERE id = ?', [passwordHash, challenge.user_id]);
     await connection.execute('UPDATE password_reset_tokens SET used_at = NOW() WHERE token_hash = ?', [requestId]);
     await connection.commit();
+    await connection.execute("DELETE FROM sessions WHERE data REGEXP ?", [`"userId":${Number(challenge.user_id)}([^0-9]|$)`]).catch(() => {});
     await emailOtp.discard('password-reset', requestId, challenge.otp_hash);
-    return res.json({ message: 'Password updated. Sign in with your new password.' });
+    await establishSession(req, challenge.user_id);
+    return res.json({ message: 'Password updated. You are now signed in.' });
   } catch (error) {
     await connection.rollback();
     return next(error);

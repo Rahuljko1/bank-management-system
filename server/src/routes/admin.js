@@ -5,6 +5,7 @@ const { parseId } = require('../utils/ids');
 const { buildLedgerFilters, LEDGER_SELECT } = require('../utils/ledger-query');
 const { loadUserReport } = require('../utils/user-report');
 const { formatMoney } = require('../utils/money');
+const crypto = require('node:crypto');
 
 const router = Router();
 router.use('/admin', requireAdmin);
@@ -124,6 +125,37 @@ router.patch('/admin/accounts/:id', async (req, res, next) => {
     );
     return res.json({ account: accounts[0] });
   } catch (error) { return next(error); }
+});
+
+router.post('/admin/accounts/:id/balance', async (req, res, next) => {
+  const id = parseId(req.params.id);
+  const mode = req.body?.mode;
+  const amount = Number(req.body?.amount);
+  const note = typeof req.body?.note === 'string' ? req.body.note.trim().slice(0, 100) : '';
+  if (!id) return res.status(400).json({ error: 'A valid account id is required.' });
+  if (!['add', 'subtract', 'set'].includes(mode)) return res.status(400).json({ error: 'Mode must be add, subtract or set.' });
+  if (!Number.isFinite(amount) || amount < 0 || amount > 100000000) return res.status(400).json({ error: 'Enter a valid amount.' });
+  const connection = await pool.getConnection();
+  try {
+    await connection.beginTransaction();
+    const [rows] = await connection.execute(
+      'SELECT a.id, a.balance, u.username FROM accounts a JOIN users u ON u.id = a.user_id WHERE a.id = ? FOR UPDATE', [id]);
+    if (!rows[0] || rows[0].username === 'fictional_billers') { await connection.rollback(); return res.status(404).json({ error: 'Account was not found.' }); }
+    const before = Number(rows[0].balance);
+    const after = mode === 'add' ? before + amount : mode === 'subtract' ? before - amount : amount;
+    if (after < 0) { await connection.rollback(); return res.status(400).json({ error: 'Balance cannot go below zero.' }); }
+    await connection.execute('UPDATE accounts SET balance = ? WHERE id = ?', [after.toFixed(2), id]);
+    const diff = Math.abs(after - before);
+    if (diff > 0) {
+      await connection.execute(
+        'INSERT INTO transactions (transfer_id, account_id, counterparty_account_id, type, amount, description, category) VALUES (?, ?, ?, ?, ?, ?, ?)',
+        [crypto.randomUUID(), id, id, after > before ? 'credit' : 'debit', diff.toFixed(2),
+         note || `Admin balance ${mode} (fictional)`, 'admin_adjustment']);
+    }
+    await connection.commit();
+    return res.json({ accountId: id, balance: after.toFixed(2) });
+  } catch (error) { await connection.rollback(); return next(error); }
+  finally { connection.release(); }
 });
 
 router.get('/admin/tickets', async (req, res, next) => {

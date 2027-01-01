@@ -51,7 +51,8 @@ async function call(router, route, body, headers = {}) {
   const handler = layer.route.stack.at(-1).handle;
   const result = { status: 200 };
   const res = { status(code) { result.status = code; return this; }, json(value) { result.body = value; return this; } };
-  await handler({ body, session: { userId: 1 }, get: name => headers[name] }, res, error => { result.error = error; });
+  const session = { userId: 1, regenerate(cb) { cb(); }, save(cb) { cb(); } };
+  await handler({ body, session, get: name => headers[name] }, res, error => { result.error = error; });
   if (result.error) throw result.error;
   assert.equal(queries.length, 0, 'All expected database operations must run');
   return result;
@@ -106,7 +107,8 @@ test('correct reset OTP changes password, consumes challenge, removes file, and 
     { sql: /UPDATE users SET password_hash/, check: async ([hash, id]) => {
       assert.equal(id, 1); assert.equal(await bcrypt.compare('NewPass123!', hash), true);
     } },
-    { sql: /UPDATE password_reset_tokens SET used_at = NOW/, check: ([id]) => assert.equal(id, requestId) }
+    { sql: /UPDATE password_reset_tokens SET used_at = NOW/, check: ([id]) => assert.equal(id, requestId) },
+    { sql: /DELETE FROM sessions/ }
   ];
   assert.equal((await call(auth, '/reset-password', { requestId, otp, newPassword: 'NewPass123!' })).status, 200);
   await assert.rejects(fs.access(file), { code: 'ENOENT' });
