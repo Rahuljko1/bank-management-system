@@ -358,6 +358,8 @@ function initForgotPassword() {
   const resetForm = document.querySelector('#reset-form');
   const output = document.querySelector('[data-reset-otp]');
   let requestId;
+  const emailParam = new URLSearchParams(window.location.search).get('email');
+  if (emailParam) requestForm.elements.email.value = emailParam;
   requestForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!requestForm.reportValidity()) return;
